@@ -1,0 +1,63 @@
+<!-- Open this file in a browser to generate and download PWA icons -->
+<!DOCTYPE html>
+<html>
+<head><title>Generate PeakTrack Icons</title></head>
+<body>
+<h2>Click to generate all icon sizes</h2>
+<button onclick="generateAll()">Generate Icons</button>
+<div id="output"></div>
+<script>
+const sizes = [72, 96, 128, 144, 152, 192, 384, 512];
+
+function drawIcon(size) {
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+
+  // Background
+  const gradient = ctx.createLinearGradient(0, 0, size, size);
+  gradient.addColorStop(0, '#1E3A5F');
+  gradient.addColorStop(1, '#0A0A0B');
+  ctx.fillStyle = gradient;
+  ctx.beginPath();
+  ctx.roundRect(0, 0, size, size, size * 0.2);
+  ctx.fill();
+
+  // Lightning bolt
+  ctx.fillStyle = '#3B82F6';
+  ctx.shadowColor = '#3B82F680';
+  ctx.shadowBlur = size * 0.08;
+  const s = size / 512;
+  ctx.beginPath();
+  ctx.moveTo(280*s, 80*s);
+  ctx.lineTo(180*s, 260*s);
+  ctx.lineTo(250*s, 260*s);
+  ctx.lineTo(230*s, 432*s);
+  ctx.lineTo(340*s, 220*s);
+  ctx.lineTo(270*s, 220*s);
+  ctx.lineTo(280*s, 80*s);
+  ctx.closePath();
+  ctx.fill();
+
+  return canvas;
+}
+
+function generateAll() {
+  const out = document.getElementById('output');
+  out.innerHTML = '';
+  sizes.forEach(size => {
+    const canvas = drawIcon(size);
+    const link = document.createElement('a');
+    link.download = `icon-${size}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.textContent = `Download icon-${size}.png`;
+    link.style.display = 'block';
+    link.style.margin = '8px';
+    out.appendChild(link);
+    link.click();
+  });
+}
+</script>
+</body>
+</html>

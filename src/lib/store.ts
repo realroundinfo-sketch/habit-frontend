@@ -17,6 +17,7 @@ interface User {
   weekly_report_enabled: boolean;
   notification_enabled: boolean;
   last_checkin?: string;
+  created_at?: string;
 }
 
 interface AppState {
